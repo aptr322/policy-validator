@@ -28,37 +28,37 @@
 ; --- Regulation Rules ---
 
 ; Section 1(a): Must be for-profit
-(assert (= is_for_profit true))
+(assert (! (= is_for_profit true) :named s1a_for_profit))
 
 ; Section 1(b): Must be located in US
-(assert (= located_in_us true))
+(assert (! (= located_in_us true) :named s1b_located_in_us))
 
 ; Section 1(c): At least 2 years in operation
-(assert (>= years_in_operation 2))
+(assert (! (>= years_in_operation 2) :named s1c_min_2_years_operation))
 
 ; Section 1(d): Fewer than 500 employees
-(assert (< num_employees 500))
+(assert (! (< num_employees 500) :named s1d_max_employees))
 
 ; Section 2(a): Revenue <= $7,500,000
-(assert (<= annual_revenue 7500000.0))
+(assert (! (<= annual_revenue 7500000.0) :named s2a_revenue_cap))
 
 ; Section 2(b): No delinquent federal debt
-(assert (= has_delinquent_federal_debt false))
+(assert (! (= has_delinquent_federal_debt false) :named s2b_no_delinquent_debt))
 
 ; Section 2(c): Owner equity >= 10% of loan
-(assert (>= owner_equity_pct 10.0))
+(assert (! (>= owner_equity_pct 10.0) :named s2c_owner_equity_min))
 
 ; Section 3(a): Owner age >= 18
-(assert (>= owner_age 18))
+(assert (! (>= owner_age 18) :named s3a_owner_min_age))
 
 ; Section 3(b): Must be citizen or permanent resident
-(assert (= is_us_citizen_or_resident true))
+(assert (! (= is_us_citizen_or_resident true) :named s3b_citizen_or_resident))
 
 ; Section 3(c): No felony in past 5 years
-(assert (= felony_in_past_5_years false))
+(assert (! (= felony_in_past_5_years false) :named s3c_no_recent_felony))
 
 ; Section 4(a): Loan amount <= $5,000,000
-(assert (<= loan_amount 5000000.0))
+(assert (! (<= loan_amount 5000000.0) :named s4a_loan_amount_cap))
 
 ; Section 4(b): Loan term <= 300 months
-(assert (<= loan_term_months 300))
+(assert (! (<= loan_term_months 300) :named s4b_loan_term_cap))

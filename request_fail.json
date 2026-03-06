@@ -1,0 +1,14 @@
+{
+  "is_for_profit": true,
+  "located_in_us": true,
+  "years_in_operation": 1,
+  "num_employees": 10,
+  "annual_revenue": 500000,
+  "has_delinquent_federal_debt": false,
+  "owner_equity_pct": 5,
+  "owner_age": 17,
+  "is_us_citizen_or_resident": true,
+  "felony_in_past_5_years": false,
+  "loan_amount": 6000000,
+  "loan_term_months": 120
+}
