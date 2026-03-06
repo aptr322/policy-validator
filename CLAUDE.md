@@ -21,7 +21,7 @@ Regulatory Document (natural language)
         + JSON request (parameter values)
         │
         ▼
-   verify.py → Z3 in-process → sat/unsat + violated rules
+   engine.py → Z3 in-process → sat/unsat + violated rules
 ```
 
 ## Key Decisions Made
@@ -53,10 +53,13 @@ JSON type mapping: bool→Bool, int→Int, float→Real, string→String.
 ## Files
 
 ```
-rules.smt2             — SMT-LIB rule template
-req_pass.smt2          — sample passing request
-req_fail.smt2          — sample failing request
-verify.py              — Z3 Python API verification (per-rule diagnostics)
+engine.py              — compliance engine, reads template + JSON, runs Z3 in-process
+rules.smt2             — SMT-LIB rule template with :named assertions
+request_pass.json      — sample compliant request (JSON)
+request_fail.json      — sample non-compliant request (JSON)
+req_pass.smt2          — sample passing request (SMT-LIB)
+req_fail.smt2          — sample failing request (SMT-LIB)
+verify.py              — earlier version with rules hardcoded in Python
 regulation.txt         — source regulatory document (simplified 13 CFR 120)
 shacl_to_smt.py        — SHACL → SMT-LIB converter
 README.md              — project overview
@@ -66,6 +69,13 @@ README.md              — project overview
 
 ```
 pip install z3-solver
+```
+
+## Usage
+
+```bash
+python3 engine.py rules.smt2 request_pass.json   # → COMPLIANT
+python3 engine.py rules.smt2 request_fail.json    # → NON-COMPLIANT + violated rules
 ```
 
 ## Experiment Backlog
