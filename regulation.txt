@@ -1,0 +1,21 @@
+REGULATION: Small Business Loan Eligibility (Simplified - 13 CFR 120)
+
+Section 1: Business Requirements
+  (a) The applicant must be a for-profit business.
+  (b) The business must be physically located in the United States.
+  (c) The business must have been in operation for at least 2 years.
+  (d) The business must have fewer than 500 employees.
+
+Section 2: Financial Requirements
+  (a) The business annual revenue must not exceed $7,500,000.
+  (b) The business must not have any outstanding delinquent federal debt.
+  (c) The owner must have invested equity in the business of at least 10% of the loan amount.
+
+Section 3: Owner Requirements
+  (a) The owner must be at least 18 years of age.
+  (b) The owner must be a US citizen or legal permanent resident.
+  (c) The owner must not have been convicted of a felony in the past 5 years.
+
+Section 4: Loan Limits
+  (a) The requested loan amount must not exceed $5,000,000.
+  (b) The loan term must not exceed 300 months.
