@@ -21,14 +21,14 @@ Regulatory Document (natural language)
         + JSON request (parameter values)
         │
         ▼
-   engine.py → Z3 in-process → sat/unsat + violated rules
+   verify.py → Z3 in-process → sat/unsat + violated rules
 ```
 
 ## Key Decisions Made
 
 1. **SMT-LIB over SHACL for execution** — SMT-LIB is more compact, directly executable,
    supports arithmetic, conditionals, quantifiers. SHACL is ~1.7x more verbose and limited
-   to shape validation. See COMPARISON.md for full analysis.
+   to shape validation.
 
 2. **Template approach** — rule file has `declare-const` (schema) and `assert` (rules).
    Engine appends `(assert (= param value))` from JSON. No text substitution.
@@ -53,31 +53,19 @@ JSON type mapping: bool→Bool, int→Int, float→Real, string→String.
 ## Files
 
 ```
-engine.py              — compliance engine (~40 lines), reads template + JSON, runs Z3
-template.smt2          — sample rule template (loan eligibility with conditionals)
+rules.smt2             — SMT-LIB rule template
+req_pass.smt2          — sample passing request
+req_fail.smt2          — sample failing request
+verify.py              — Z3 Python API verification (per-rule diagnostics)
 regulation.txt         — source regulatory document (simplified 13 CFR 120)
-regulation.shacl.ttl   — same regulation in SHACL
-requests.data.ttl      — sample RDF data for SHACL validation
 shacl_to_smt.py        — SHACL → SMT-LIB converter
-verify.py              — earlier version with Z3 Python API (per-rule diagnostics)
-verify_shacl.py        — pySHACL validation script
-comply.py              — earlier engine using subprocess (replaced by engine.py)
-demo_unknown.py        — demos: free variables, multiple solutions, unsat cores
 README.md              — project overview
-COMPARISON.md          — SMT-LIB vs SHACL side-by-side
 ```
 
 ## Dependencies
 
 ```
 pip install z3-solver
-pip install pyshacl rdflib   # only for SHACL path
-```
-
-## Usage
-
-```bash
-python3 engine.py template.smt2 request.json
 ```
 
 ## Experiment Backlog
